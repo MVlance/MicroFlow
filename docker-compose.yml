@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-microflow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-microflow}
+      POSTGRES_DB: ${POSTGRES_DB:-microflow}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-test-db.sql:/docker-entrypoint-initdb.d/01-init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-microflow} -d ${POSTGRES_DB:-microflow}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-microflow}:${POSTGRES_PASSWORD:-microflow}@db:5432/${POSTGRES_DB:-microflow}
+      TEST_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-microflow}:${POSTGRES_PASSWORD:-microflow}@db:5432/${POSTGRES_TEST_DB:-microflow_test}
+      SQL_ECHO: ${SQL_ECHO:-false}
+    ports:
+      - "8000:8000"
+
+volumes:
+  postgres_data:
