@@ -111,7 +111,7 @@ INSERT INTO run_params (run_id, param_key, param_value) VALUES
     (36, 'max_depth', '8'), (36, 'lag_weeks', '8');
 
 INSERT INTO run_metrics (run_id, metric_key, metric_value, step, recorded_at) VALUES
-    -- Experiment 1 (pr_auc has a tie at 0.874 between runs 3 and 5 to exercise DENSE_RANK)
+    -- pr_auc has 2 same metrics in run 3 and 5 to test dense_rank 
     (1, 'pr_auc', 0.802, 1, '2026-10-01T08:02:00Z'),
     (1, 'pr_auc', 0.829, 2, '2026-10-01T08:04:30Z'),
     (1, 'pr_auc', 0.841, 3, '2026-10-01T08:06:50Z'),
@@ -174,7 +174,7 @@ INSERT INTO run_metrics (run_id, metric_key, metric_value, step, recorded_at) VA
     (23, 'f1_macro', 0.808, 1, '2026-10-13T11:00:58Z'),
     (24, 'f1_macro', 0.801, 1, '2026-10-14T11:46:13Z'),
 
-    -- Experiment 5 (smape: lower is better)
+    -- Experiment 5 (symmetric mean absolute percentage error, lower is better)
     (25, 'smape', 18.4, 1, '2026-10-03T07:12:00Z'),
     (25, 'smape', 16.9, 2, '2026-10-03T07:23:35Z'),
     (26, 'smape', 17.1, 1, '2026-10-05T07:42:00Z'),
@@ -185,7 +185,7 @@ INSERT INTO run_metrics (run_id, metric_key, metric_value, step, recorded_at) VA
     (28, 'smape', 13.8, 2, '2026-10-09T09:19:00Z'),
     (30, 'smape', 16.5, 1, '2026-10-11T10:08:00Z'),
 
-    -- Experiment 6 (smape: lower is better)
+    -- Experiment 6 (symmetric mean absolute percentage error, lower is better)
     (31, 'smape', 16.8, 1, '2026-10-12T08:04:50Z'),
     (32, 'smape', 15.9, 1, '2026-10-13T08:35:35Z'),
     (33, 'smape', 15.1, 1, '2026-10-14T09:06:20Z'),

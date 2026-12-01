@@ -12,7 +12,7 @@ class MicroFlowError(Exception):
         self.message = message
         self.details = details or {}
 
-
+# 404  
 class EntityNotFoundError(MicroFlowError):
     code = "entity_not_found"
     http_status = 404
@@ -41,7 +41,7 @@ class RegisteredModelNotFoundError(EntityNotFoundError):
 class ModelVersionNotFoundError(EntityNotFoundError):
     code = "model_version_not_found"
 
-
+# 422
 class DomainValidationError(MicroFlowError):
     code = "validation_error"
     http_status = 422
@@ -62,7 +62,7 @@ class InvalidParamError(DomainValidationError):
 class InvalidTimestampError(DomainValidationError):
     code = "invalid_timestamp"
 
-
+# 409
 class ConflictError(MicroFlowError):
     code = "conflict"
     http_status = 409

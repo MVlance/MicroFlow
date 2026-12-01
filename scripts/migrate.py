@@ -12,7 +12,7 @@ DEFAULT_DATABASE_URL = "postgresql://microflow:microflow@localhost:5432/microflo
 
 
 def _normalize_dsn(database_url: str) -> str:
-    # psycopg expects standard postgresql:// scheme rather than SQLAlchemy's driver prefix.
+    # psycopg expects standard postgresql:// scheme, not sqlalchemy driver prefix
     if database_url.startswith("postgresql+psycopg://"):
         return "postgresql://" + database_url.removeprefix("postgresql+psycopg://")
     return database_url

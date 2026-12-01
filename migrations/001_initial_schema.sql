@@ -33,7 +33,7 @@ CREATE TABLE runs (
     name VARCHAR(128) NOT NULL CHECK (LENGTH(TRIM(name)) > 0),
     status VARCHAR(16) NOT NULL
         CHECK (status IN ('running', 'completed', 'failed', 'killed')),
-    -- PostgreSQL treats NaN as greater than finite numbers, so NaN/Infinity must be rejected explicitly.
+    -- NaN and Infinity must be rejected because postgres treats them as greater than any number
     duration_sec DOUBLE PRECISION NULL
         CHECK (
             duration_sec >= 0
